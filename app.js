@@ -400,11 +400,17 @@ function yahooWatchCodes(){
 }
 async function fetchYahooChart(code,range){
  const symbol=yahooSymbol(code),url='https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?range='+encodeURIComponent(range)+'&interval=1d&events=div%2Csplits';
+ // Yahoo's chart endpoint does not provide browser CORS headers. Route through a
+ // public CORS relay for static-hosted iPhone PWA use; the relay is not an official Yahoo service.
+ const requestUrl='https://proxy.cors.dev/'+url;
  let last;
  for(let attempt=0;attempt<3;attempt++){
   try{
-   const response=await fetch(url,{method:'GET',mode:'cors',cache:'no-store',headers:{'Accept':'application/json'}});
-   if(!response.ok)throw Error('HTTP '+response.status);
+   const response=await fetch(requestUrl,{method:'GET',mode:'cors',cache:'no-store',headers:{'Accept':'application/json'}});
+   if(!response.ok){
+    const proxyError=response.headers.get('X-Cors-Error');
+    throw Error(proxyError?('中継サービス: '+proxyError):('HTTP '+response.status));
+   }
    const json=await response.json(),root=json?.chart?.result?.[0];
    if(json?.chart?.error)throw Error(json.chart.error.description||'Yahoo Finance API error');
    if(!root)throw Error('データなし');
@@ -419,7 +425,7 @@ async function fetchYahooChart(code,range){
    return rows;
   }catch(e){last=e;if(attempt<2)await new Promise(r=>setTimeout(r,900*(attempt+1)))}
  }
- throw last||Error('取得失敗');
+ throw new Error((last&&last.message?last.message+'。':'')+'Yahoo Financeデータをブラウザから取得できませんでした。通信・中継サービス制限・銘柄コードを確認してください。');
 }
 async function runYahooImport(){
  yahooAbort=false;

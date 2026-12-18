@@ -36,3 +36,9 @@ HTTPS対応の静的ホスティング、またはlocalhostで `index.html` を�
 - Stores OHLCV and adjusted close in the existing IndexedDB `prices` store and refreshes analysis.
 - Yahoo Finance chart access is unofficial and may be blocked by CORS, rate limits, network conditions, or provider changes. Keep the app open during imports. This is not a guaranteed background updater or real-time feed.
 - Japanese 4-digit codes are mapped to Yahoo symbols with `.T`.
+
+
+## v7.3 CORS compatibility patch
+- Fixes browser-side Yahoo chart requests for static hosting by routing through `https://proxy.cors.dev/` because Yahoo's chart endpoint does not send browser CORS headers.
+- This is a third-party, unofficial relay, not a Yahoo or OpenAI service. Availability and limits are not guaranteed; ticker and query parameters are visible to the relay. Do not send personal or confidential data.
+- Re-upload all files to the GitHub Pages repository to deploy; clear/reload the PWA if the old service-worker cache persists.

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png">
-<title>JP Stock Intel Free 7.2</title><link rel="stylesheet" href="./style.css">
+<title>JP Stock Intel Free 7.3</title><link rel="stylesheet" href="./style.css">
 </head><body>
 <header><div><div class="eyebrow">PRIVATE · LOCAL FIRST · FREE</div><h1>JP Stock Intel <span>7.2</span></h1><p>日本株・財務・需給の総合分析／端末内完結版</p></div><button id="installBtn" class="secondary" hidden>ホーム画面に追加</button></header>
 <main>
@@ -14,7 +14,7 @@
 <label class="note" for="yahooCodes">指定銘柄コード（指定銘柄のみの場合。カンマ・改行区切り）</label><textarea id="yahooCodes" rows="2" placeholder="7203, 6758, 8306"></textarea>
 <div class="actions"><button id="yahooFetch">株価を自動取得</button><button class="secondary" id="yahooStop">取得を停止</button></div>
 <div class="health-grid" id="yahooStats"><div class="health-item">取得前：登録銘柄一覧を読み込みます。</div></div>
-<p class="note">Yahoo Financeの非公式データ取得経路を利用します。提供元の仕様変更・アクセス制限・通信環境・ブラウザのCORS制約により取得できない場合があります。全銘柄取得は時間がかかるため、画面を開いたままにしてください。データは投資判断の参考情報であり、リアルタイム価格ではありません。</p></section>
+<p class="note">Yahoo Financeの非公式データ取得経路とCORS中継サービス（cors.dev）を利用します。中継サービスに銘柄コード・取得条件が送信されます。提供元の仕様変更・アクセス制限・通信環境・ブラウザのCORS制約により取得できない場合があります。全銘柄取得は時間がかかるため、画面を開いたままにしてください。データは投資判断の参考情報であり、リアルタイム価格ではありません。</p></section>
 <section class="panel"><div class="panel-head"><div><h2>CSVデータ事前チェック</h2><p>取込前にファイル形式・有効行・重複候補・対象日を確認します。ここではデータベースを書き換えません。</p></div></div><div class="actions"><label class="upload">CSV/TXTを事前チェック<input type="file" id="preflightFiles" accept=".csv,.txt,text/csv" multiple></label></div><div id="csvPreflight" class="preflight-list"><div class="note">ファイルを選ぶと、取込前の品質チェックを表示します。</div></div><p class="note">「有効候補」はアプリの列名ルールによる概算です。重複候補はファイル内の同一キーを数えたもので、既存DBとの重複やデータ提供元の正しさを保証しません。内容を確認後、下の通常取込を実行してください。</p></section>
 <section class="panel"><div class="panel-head"><div><h2>買いトレンド・ランキング</h2><p>株価・財務・需給の取得済み項目だけで加重評価し、履歴不足はランキング用スコアを補正。信頼度と評価カバー率を併記します。</p></div><button class="secondary" id="reload">更新</button></div>
 <div class="filters"><input id="query" placeholder="銘柄コード・会社名・業種で検索"><select id="minScore"><option value="0">全スコア</option><option value="60">60点以上</option><option value="70">70点以上</option><option value="80">80点以上</option></select><select id="market"><option value="">全市場</option><option>プライム</option><option>スタンダード</option><option>グロース</option></select><select id="signalFilter"><option value="0">シグナル指定なし</option><option value="1">シグナル1つ以上</option><option value="2">シグナル2つ以上</option></select><select id="sortBy"><option value="score">総合スコア順</option><option value="signals">シグナル数順</option><option value="volume">出来高倍率順</option><option value="nearHigh">52週高値に近い順</option><option value="change">前日比順</option></select><label class="chk"><input type="checkbox" id="excludeThin" checked>薄商い除外</label></div>
